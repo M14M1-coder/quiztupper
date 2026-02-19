@@ -16,27 +16,27 @@ const GenerateQuizQuestionsInputSchema = z.object({
     .int()
     .min(1)
     .default(5)
-    .describe('The number of quiz questions to generate.'),
+    .describe('O número de perguntas do quiz a serem geradas.'),
 });
 export type GenerateQuizQuestionsInput = z.infer<
   typeof GenerateQuizQuestionsInputSchema
 >;
 
 const QuizQuestionSchema = z.object({
-  question: z.string().describe('The text of the quiz question.'),
+  question: z.string().describe('O texto da pergunta do quiz.'),
   options: z
     .array(z.string())
     .length(4)
-    .describe('An array of exactly four possible answers for the question.'),
+    .describe('Um array de exatamente quatro respostas possíveis para a pergunta.'),
   correctAnswer: z
     .string()
-    .describe('The correct answer, which must be one of the options.'),
+    .describe('A resposta correta, que deve ser uma das opções.'),
 });
 
 const GenerateQuizQuestionsOutputSchema = z.object({
   questions: z
     .array(QuizQuestionSchema)
-    .describe('An array of generated quiz questions.'),
+    .describe('Um array de perguntas de quiz geradas.'),
 });
 export type GenerateQuizQuestionsOutput = z.infer<
   typeof GenerateQuizQuestionsOutputSchema
@@ -52,18 +52,18 @@ const generateQuizQuestionsPrompt = ai.definePrompt({
   name: 'generateQuizQuestionsPrompt',
   input: {schema: GenerateQuizQuestionsInputSchema},
   output: {schema: GenerateQuizQuestionsOutputSchema},
-  prompt: `You are an expert quiz question generator specializing in home organization and Tupperware products.
+  prompt: `Você é um gerador de perguntas de quiz especialista em organização doméstica e produtos Tupperware.
 
-Generate {{{numberOfQuestions}}} multiple-choice questions. Each question must have exactly four unique options, and one of these options must be the correct answer. Ensure the correct answer is always present within the provided options.
+Gere {{{numberOfQuestions}}} perguntas de múltipla escolha. Cada pergunta deve ter exatamente quatro opções únicas, e uma dessas opções deve ser a resposta correta. Garanta que a resposta correta esteja sempre presente entre as opções fornecidas.
 
-Focus the questions on topics such as:
-- Benefits of home organization (e.g., time-saving, stress reduction)
-- Practical tips for organizing different areas of the home (kitchen, pantry, bedroom, etc.)
-- Features and uses of various Tupperware products (e.g., storage containers, food prep tools, servingware)
-- Eco-friendly aspects of Tupperware (e.g., reusability, durability)
-- General knowledge about Tupperware's brand and history.
+Concentre as perguntas em tópicos como:
+- Benefícios da organização doméstica (ex: economia de tempo, redução de estresse)
+- Dicas práticas para organizar diferentes áreas da casa (cozinha, despensa, quarto, etc.)
+- Características e usos de vários produtos Tupperware (ex: potes de armazenamento, ferramentas de preparação de alimentos, utensílios para servir)
+- Aspectos ecológicos da Tupperware (ex: reutilização, durabilidade)
+- Conhecimento geral sobre a marca e história da Tupperware.
 
-Make sure the questions are engaging and appropriate for a general audience.
+Certifique-se de que as perguntas sejam envolventes e apropriadas para um público em geral.
 `,
 });
 

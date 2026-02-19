@@ -17,11 +17,11 @@ function SubmitButton() {
   return (
     <Button type="submit" size="lg" disabled={pending} className="w-full font-bold animate-pulsate">
       {pending ? (
-        'Sending...'
+        'Enviando...'
       ) : (
         <>
           <Send className="mr-2 h-5 w-5" />
-          Get My Discount!
+          Receber Meu Desconto!
         </>
       )}
     </Button>
@@ -49,17 +49,17 @@ export function LeadCaptureScreen({ onSubmitSuccess }: LeadCaptureScreenProps) {
   return (
     <div className="w-full max-w-md mx-auto px-4 animate-in fade-in duration-1000">
       <div className="bg-card/30 backdrop-blur-md border border-white/20 shadow-xl rounded-2xl p-8 text-center">
-        <h2 className="font-headline text-3xl text-foreground mb-2">Almost there!</h2>
+        <h2 className="font-headline text-3xl text-foreground mb-2">Quase lá!</h2>
         <p className="text-muted-foreground mb-6">
-          Enter your details to reveal your exclusive discount code.
+          Insira seus dados para revelar seu cupom de desconto exclusivo.
         </p>
 
         <form action={formAction} className="space-y-6 text-left">
           <div className="space-y-2">
-            <Label htmlFor="name">Full Name</Label>
+            <Label htmlFor="name">Nome Completo</Label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input id="name" name="name" placeholder="e.g., Jane Doe" className="pl-10" required />
+              <Input id="name" name="name" placeholder="ex: Maria da Silva" className="pl-10" required />
             </div>
             {state.errors?.name && <p className="text-sm text-red-500 mt-1">{state.errors.name[0]}</p>}
           </div>
@@ -67,7 +67,7 @@ export function LeadCaptureScreen({ onSubmitSuccess }: LeadCaptureScreenProps) {
             <Label htmlFor="whatsapp">WhatsApp</Label>
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input id="whatsapp" name="whatsapp" placeholder="Your WhatsApp number" className="pl-10" required />
+              <Input id="whatsapp" name="whatsapp" placeholder="+55 (XX) XXXXX-XXXX" className="pl-10" required />
             </div>
             {state.errors?.whatsapp && <p className="text-sm text-red-500 mt-1">{state.errors.whatsapp[0]}</p>}
           </div>
@@ -75,7 +75,7 @@ export function LeadCaptureScreen({ onSubmitSuccess }: LeadCaptureScreenProps) {
             <Label htmlFor="email">Email</Label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input id="email" name="email" type="email" placeholder="e.g., jane@example.com" className="pl-10" required />
+              <Input id="email" name="email" type="email" placeholder="ex: maria@exemplo.com" className="pl-10" required />
             </div>
             {state.errors?.email && <p className="text-sm text-red-500 mt-1">{state.errors.email[0]}</p>}
           </div>

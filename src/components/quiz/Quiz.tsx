@@ -82,16 +82,16 @@ export function Quiz() {
                     />
                   );
                 }
-                return <p>No questions loaded.</p>;
+                return <p>Nenhuma pergunta carregada.</p>;
               case 'lead':
                 return <LeadCaptureScreen onSubmitSuccess={handleLeadSubmitSuccess} />;
               case 'discount':
                 if (leadData) {
                   return <DiscountScreen leadData={leadData} answers={answers} />;
                 }
-                return <p>Loading discount...</p>;
+                return <p>Carregando desconto...</p>;
               default:
-                return <p>An unknown error occurred.</p>;
+                return <p>Ocorreu um erro desconhecido.</p>;
             }
           })()}
         </motion.div>
@@ -104,10 +104,10 @@ export function Quiz() {
       {loading && step === 'start' ? (
         <div className="w-full max-w-2xl mx-auto text-center">
             <h1 className="font-headline text-5xl md:text-7xl text-foreground mb-4">
-                Welcome to TupperQuiz!
+              Bem-vindo ao TupperQuiz!
             </h1>
             <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-8">
-                Discover the perfect Tupperware products for your lifestyle. Answer a few simple questions to get personalized recommendations and a special discount!
+              Descubra os produtos Tupperware perfeitos para o seu estilo de vida. Responda a algumas perguntas simples para obter recomendações personalizadas e um desconto especial!
             </p>
             <Skeleton className="h-12 w-48 mx-auto" />
         </div>

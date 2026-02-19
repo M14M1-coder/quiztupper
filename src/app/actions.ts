@@ -5,9 +5,9 @@ import { db } from '@/lib/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 const leadSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  whatsapp: z.string().min(10, { message: 'Please enter a valid WhatsApp number.' }),
-  email: z.string().email({ message: 'Please enter a valid email address.' }),
+  name: z.string().min(2, { message: 'O nome deve ter pelo menos 2 caracteres.' }),
+  whatsapp: z.string().min(10, { message: 'Por favor, insira um número de WhatsApp válido.' }),
+  email: z.string().email({ message: 'Por favor, insira um endereço de e-mail válido.' }),
 });
 
 export type LeadData = z.infer<typeof leadSchema>;
@@ -43,6 +43,6 @@ export async function saveLead(prevState: ActionState, formData: FormData): Prom
     return { success: true };
   } catch (error) {
     console.error('Error writing to Firestore: ', error);
-    return { success: false, errors: { _form: ['An unexpected error occurred. Please try again.'] } };
+    return { success: false, errors: { _form: ['Ocorreu um erro inesperado. Por favor, tente novamente.'] } };
   }
 }

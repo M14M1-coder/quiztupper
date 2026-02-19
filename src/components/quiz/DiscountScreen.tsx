@@ -62,8 +62,8 @@ export function DiscountScreen({ leadData, answers }: DiscountScreenProps) {
     navigator.clipboard.writeText(discountCode).then(() => {
       setCopied(true);
       toast({
-        title: "Copied!",
-        description: "Discount code copied to clipboard.",
+        title: "Copiado!",
+        description: "Código de desconto copiado para a área de transferência.",
       });
       setTimeout(() => setCopied(false), 2000);
     });
@@ -77,8 +77,8 @@ export function DiscountScreen({ leadData, answers }: DiscountScreenProps) {
     <div className="w-full max-w-md mx-auto px-4 animate-in fade-in zoom-in-95 duration-700">
       <div className="bg-white/20 backdrop-blur-lg rounded-2xl border border-white/30 shadow-2xl p-8 text-center">
         <PartyPopper className="h-16 w-16 text-primary mx-auto mb-4" />
-        <h2 className="font-headline text-3xl text-foreground mb-2">Congratulations, {leadData.name.split(' ')[0]}!</h2>
-        <p className="text-muted-foreground mb-6">You've unlocked an exclusive discount. Use it at checkout!</p>
+        <h2 className="font-headline text-3xl text-foreground mb-2">Parabéns, {leadData.name.split(' ')[0]}!</h2>
+        <p className="text-muted-foreground mb-6">Você desbloqueou um desconto exclusivo. Use-o no checkout!</p>
 
         <div className="relative bg-primary/10 border-2 border-dashed border-primary/50 rounded-lg p-4 mb-6">
           <div className="flex items-center justify-center gap-2">
@@ -91,7 +91,7 @@ export function DiscountScreen({ leadData, answers }: DiscountScreenProps) {
         </div>
 
         <div className="mb-6">
-          <p className="text-sm font-medium text-foreground mb-2">Your coupon expires in:</p>
+          <p className="text-sm font-medium text-foreground mb-2">Seu cupom expira em:</p>
           <div className="text-2xl font-mono font-bold text-accent mb-2">
             {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
           </div>
@@ -104,7 +104,7 @@ export function DiscountScreen({ leadData, answers }: DiscountScreenProps) {
           disabled={isRedirecting || !redirectUrl}
           className="w-full font-bold animate-pulsate"
         >
-          {isRedirecting ? 'Redirecting...' : 'Claim My Discount Now'}
+          {isRedirecting ? 'Redirecionando...' : 'Resgatar Meu Desconto Agora'}
           <ArrowRight className="ml-2 h-5 w-5" />
         </Button>
       </div>

@@ -13,7 +13,7 @@ export function ProgressBar({ current, total }: ProgressBarProps) {
   return (
     <div className="w-full">
       <p className="text-sm text-center text-primary font-medium mb-2">
-        Question {current} of {total}
+        Pergunta {current} de {total}
       </p>
       <Progress value={value} className="h-2 [&>div]:bg-gradient-to-r [&>div]:from-primary [&>div]:to-accent" />
     </div>
