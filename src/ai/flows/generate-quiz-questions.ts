@@ -15,7 +15,7 @@ const GenerateQuizQuestionsInputSchema = z.object({
     .number()
     .int()
     .min(1)
-    .default(5)
+    .default(8)
     .describe('O número de perguntas do quiz a serem geradas.'),
 });
 export type GenerateQuizQuestionsInput = z.infer<
@@ -26,11 +26,11 @@ const QuizQuestionSchema = z.object({
   question: z.string().describe('O texto da pergunta do quiz.'),
   options: z
     .array(z.string())
-    .length(4)
-    .describe('Um array de exatamente quatro respostas possíveis para a pergunta.'),
+    .length(5)
+    .describe('Um array de exatamente cinco respostas possíveis para a pergunta.'),
   correctAnswer: z
     .string()
-    .describe('A resposta correta, que deve ser uma das opções.'),
+    .describe('A resposta correta, que deve ser uma das opções. Para perguntas de perfil, pode ser qualquer uma das opções.'),
 });
 
 const GenerateQuizQuestionsOutputSchema = z.object({
@@ -54,9 +54,10 @@ const generateQuizQuestionsPrompt = ai.definePrompt({
   output: {schema: GenerateQuizQuestionsOutputSchema},
   prompt: `Você é um gerador de perguntas de quiz especialista em organização doméstica e produtos Tupperware.
 
-Gere {{{numberOfQuestions}}} perguntas de múltipla escolha. Cada pergunta deve ter exatamente quatro opções únicas, e uma dessas opções deve ser a resposta correta. Garanta que a resposta correta esteja sempre presente entre as opções fornecidas.
+Gere {{{numberOfQuestions}}} perguntas de múltipla escolha. Cada pergunta deve ter exatamente cinco opções únicas. Para perguntas baseadas em perfil ou preferência (onde não há uma resposta "correta"), a "correctAnswer" pode ser qualquer uma das opções. Para perguntas de conhecimento, garanta que a resposta correta esteja sempre presente entre as opções fornecidas.
 
 Concentre as perguntas em tópicos como:
+- Hábitos e frequência na cozinha. Exemplo: "Com que frequência você cozinha em casa?" com opções como "Todos os dias", "4 a 6 vezes por semana", "2 a 3 vezes por semana", "Apenas finais de semana", "Quase nunca".
 - Benefícios da organização doméstica (ex: economia de tempo, redução de estresse)
 - Dicas práticas para organizar diferentes áreas da casa (cozinha, despensa, quarto, etc.)
 - Características e usos de vários produtos Tupperware (ex: potes de armazenamento, ferramentas de preparação de alimentos, utensílios para servir)

@@ -22,7 +22,7 @@ export function Quiz() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    generateQuizQuestions({ numberOfQuestions: 5 })
+    generateQuizQuestions({ numberOfQuestions: 8 })
       .then((data) => {
         setQuestions(data.questions);
         setLoading(false);
